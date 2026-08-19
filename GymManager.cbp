@@ -34,6 +34,8 @@
 		</Compiler>
 		<Unit filename="Gym.cpp" />
 		<Unit filename="Gym.h" />
+		<Unit filename="Input.cpp" />
+		<Unit filename="Input.h" />
 		<Unit filename="Member.cpp" />
 		<Unit filename="Member.h" />
 		<Unit filename="Menu.cpp" />

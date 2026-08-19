@@ -15,6 +15,8 @@ enum class MainMenuOption
     ShowMemberWithLongestMembership,
     ShowMembersWithLongestMemberships,
     ShowHowManyAdults,
+    ShowMembersWithWeightAbove,
+    ShowAverageWeightOfAdults,
     CountMembersBy,
     Exit
 };

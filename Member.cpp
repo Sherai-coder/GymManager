@@ -1,5 +1,6 @@
 #include <iostream>
 #include "Member.h"
+#include <stdexcept>
 
 using namespace std;
 
@@ -46,7 +47,11 @@ void Member::setName(string n)
 }
 void Member::setAge(int a)
 {
-    age = a;
+    if (a<12 || a>110)
+    {
+        throw std::invalid_argument("Age must be beetwen 12 to 110.");
+    }
+    age=a;
 }
 void Member::setHeight(int h)
 {
@@ -54,5 +59,9 @@ void Member::setHeight(int h)
 }
 void Member::setWeight(int w)
 {
+    if(w<50 || w>120)
+    {
+        throw std::invalid_argument("Weight must be beetwen 50 to 120.");
+    }
     weight=w;
 }

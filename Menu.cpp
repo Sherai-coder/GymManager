@@ -46,9 +46,11 @@ void Menu::mainMenu()
         cout<<"9. Show Member with longest membership."<<endl;
         cout<<"10. Show Members with longest memberships."<<endl;
         cout<<"11. Show how many adults we have in gym."<<endl;
-        cout<<"12. Count members by."<<endl;
-        cout<<"13. Exit"<<endl;
-        choice=static_cast<MainMenuOption>(getInt("Choose: ", 1, 13));
+        cout<<"12. Show members with weight above."<<endl;
+        cout<<"13. Show average weight of adults."<<endl;
+        cout<<"14. Count members by."<<endl;
+        cout<<"15. Exit"<<endl;
+        choice=static_cast<MainMenuOption>(getInt("Choose: ", 1, 15));
         switch(choice)
         {
         case MainMenuOption::AddMember:
@@ -56,7 +58,7 @@ void Menu::mainMenu()
             name = getWord("Enter name: ");
             if(!gym.memberExists(name))
             {
-                age = getInt("Enter age: ",18,110);
+                age = getInt("Enter age: ",12,110);
                 height=getDouble("Enter height: ",130,200);
                 weight=getDouble("Enter weight: ",50,120);
                 membershipPeriod = getInt("Add Membership period: ",1,60);
@@ -113,7 +115,7 @@ void Menu::mainMenu()
                 memberMenu(memberPtr);
             }
             else cout<<"There is no such member."<<endl;
-            pause();
+            system("cls");
             break;
 
         }
@@ -188,6 +190,30 @@ void Menu::mainMenu()
             break;
 
         }
+        case MainMenuOption::ShowMembersWithWeightAbove:
+        {
+            double tempWeight=getDouble("Above which weight do you want to see members: ",50.0,120.0);
+            std::vector<const Member*> result = gym.findMembersWithWeightAbove(tempWeight);
+            if(!result.empty())
+            {
+                for(const auto& r : result)
+                {
+                    r->showMemberDetails();
+                }
+            }
+            else cerr<<"There is no members above this weight."<<endl;
+            pause();
+            break;
+
+        }
+        case MainMenuOption::ShowAverageWeightOfAdults:
+        {
+            double average=gym.averageWeightOfAdults();
+            cout<<"Average weight of adults is: "<<average;
+            pause();
+            break;
+
+        }
         case MainMenuOption::CountMembersBy:
         {
             CountMembersMenu x = static_cast<CountMembersMenu>(getInt("How would you like to count members: ",1,3));
@@ -200,11 +226,11 @@ void Menu::mainMenu()
                 break;
             }
             case CountMembersMenu::Seniors:
-                {
-                    cout<<gym.countAllSeniors();
-                    pause();
+            {
+                cout<<gym.countAllSeniors();
+                pause();
                 break;
-                }
+            }
             case CountMembersMenu::Childrens:
                 cout<<gym.countAllChildrens();
                 pause();
@@ -231,7 +257,7 @@ void Menu::memberMenu(Member* member)
     member->showMemberDetails();
     bool running = true;
     MemberMenuOption choice = MemberMenuOption::ReturnToMenu;
-    while(true)
+    while(running)
     {
         cout<<"What would you like to do?"<<endl;
         cout<<"1. Add workout."<<endl;
@@ -273,6 +299,7 @@ void Menu::memberMenu(Member* member)
             cout<<"4. Set weight."<<endl;
             cout<<"5. Return to main menu."<<endl;
             EditMember option = static_cast<EditMember>(getInt("Choose: ", 1, 5));
+            system("cls");
             switch(option)
             {
             case EditMember::SetName:
@@ -283,7 +310,14 @@ void Menu::memberMenu(Member* member)
             }
             case EditMember::SetAge:
             {
-                member->setAge(getInt("Enter age: ", 18, 90));
+                try
+                {
+                    member->setAge(getInt("set age: ",1,120));
+                }
+                catch(const std::invalid_argument& e)
+                {
+                    cout<<"Error: "<<e.what()<<endl;
+                }
                 pause();
                 break;
             }
@@ -295,22 +329,32 @@ void Menu::memberMenu(Member* member)
             }
             case EditMember::SetWeight:
             {
-                member->setWeight(getInt("Enter new weight: ", 50,120));
+                try
+                {
+                    member->setWeight(getInt("Enter new weight: ", 1,200));
+                }
+                catch(const std::invalid_argument& e)
+                {
+                    cout<<"Error: "<<e.what()<<endl;
+                }
                 pause();
                 break;
             }
             case EditMember::ReturnToMenu:
             {
+                cout<<"Return to menu."<<endl;
+                pause();
                 break;
             }
             }
-
+         break;
         }
         case MemberMenuOption::ReturnToMenu:
         {
-            pause();
-            break;
             running=false;
+            system("cls");
+            break;
+
         }
         }
     }

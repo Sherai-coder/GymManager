@@ -477,3 +477,86 @@ bool Gym::isAnyMemberChild() const
                       return a->getAge()<18;
                   });
 }
+
+vector<const Member*> Gym::findMembersWithWeightAbove(double weight) const
+{
+    vector<const Member*> result;
+    vector<const Member*> finalResult;
+    for (const auto& member : members)
+    {
+        result.push_back(member.get());
+    }
+    copy_if(result.begin(), result.end(),back_inserter(finalResult),[&weight] (const auto& a)
+                        {
+                            return a->getWeight()>weight;
+                        });
+    return finalResult;
+}
+
+double Gym::averageWeightOfAdults() const
+{
+    vector<const Member*> adults;
+    for (const auto& member : members)
+    {
+        if(member->getAge()>=18)
+        {
+            adults.push_back(member.get());
+        }
+    }
+    if(adults.empty())
+    {
+        return 0.0;
+    }
+    double weight = accumulate(adults.begin(), adults.end(), 0.0, [] (double weight,const auto& a)
+                               {
+                                       return weight+a->getWeight();
+                               });
+
+    return weight/static_cast<double>(adults.size());
+}
+
+vector<const Member*> Gym::allAdults() const
+{
+    vector<const Member*> adults;
+    for (const auto& member : members)
+    {
+        if(member->getAge()>=18)
+        {
+            adults.push_back(member.get());
+        }
+    }
+    return adults;
+}
+
+const Member* Gym::heaviestAdult() const
+{
+    vector<const Member*> adults = allAdults();
+    if(adults.empty())
+    {
+        return nullptr;
+    }
+    auto it = max_element(adults.begin(), adults.end(),[] (const auto& a, const auto& b)
+                          {
+                              return a->getWeight()<b->getWeight();
+                          });
+
+    return *it;
+}
+
+const Member* Gym::findFirstAdultHavierThan(double weight) const
+{
+    vector<const Member*> adults = allAdults();
+    if(adults.empty())
+    {
+        return nullptr;
+    }
+    auto it = find_if(adults.begin(), adults.end(),[weight] (const auto& a)
+                      {
+                          return a->getWeight()>weight;
+                      });
+    if(it==adults.end())
+    {
+        return nullptr;
+    }
+    return *it;
+}

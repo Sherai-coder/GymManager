@@ -61,6 +61,11 @@ public:
     std::vector<const Member*> findMembersWithLongestMembership() const;
     template <typename Predicate>
     int countMembersBy(Predicate predicate) const;
+    std::vector<const Member*> findMembersWithWeightAbove(double weight) const;
+    double averageWeightOfAdults() const;
+    std::vector<const Member*> allAdults() const;
+    const Member* heaviestAdult() const;
+    const Member* findFirstAdultHavierThan(double weight) const;
 
 };
 

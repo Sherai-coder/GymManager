@@ -71,6 +71,7 @@ string getWord(const string& message)
 }
 void pause()
 {
+    cout<<"Press any key to continue.";
     getch();
     system("cls");
 }
